@@ -15,7 +15,8 @@ jobs:
           cache: pip
           cache-dependency-path: api/requirements-dev.txt
       - run: python -m pip install -r api/requirements-dev.txt
-      - run: python -m pytest api/tests
+      - run: python -m pytest tests
+        working-directory: api
   web:
     runs-on: ubuntu-latest
     steps:
@@ -31,3 +32,4 @@ jobs:
       - run: npm run build --prefix web
         env:
           REPOMIND_API_URL: http://127.0.0.1:8000
+
