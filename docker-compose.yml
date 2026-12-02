@@ -1,0 +1,18 @@
+services:
+  api:
+    build: ./api
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      WEB_ORIGIN: http://localhost:3000
+    ports:
+      - "8000:8000"
+  web:
+    build: ./web
+    environment:
+      REPOMIND_API_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
