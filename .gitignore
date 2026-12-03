@@ -14,3 +14,4 @@ __pycache__/
 dist/
 *.py[cod]
 .DS_Store
+.netlify/
